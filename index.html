@@ -905,15 +905,17 @@
       btnSpinner.classList.remove('hidden');
       btnIcon.classList.add('hidden');
 
-      setTimeout(() => {
-        btnText.textContent = 'Send Message';
-        btnSpinner.classList.add('hidden');
-        btnIcon.classList.remove('hidden');
-        e.target.reset();
-        showToast('Message sent successfully! I\'ll get back to you soon.', 'success');
-      }, 1500);
-    }
+      const formData = new FormData(e.target);
+const name = formData.get('name');
+const email = formData.get('email');
+const subject = formData.get('subject');
+const message = formData.get('message');
 
+const whatsappNumber = '919431935586'; // Add your number here
+const whatsappUrl = `https://wa.me/${whatsappNumber}?text=Name: ${name}%0AEmail: ${email}%0ASubject: ${subject}%0AMessage: ${message}`;
+
+window.open(whatsappUrl, '_blank');
+e.target.reset();
     // ==================== TOAST NOTIFICATIONS ====================
     function showToast(message, type = 'success') {
       const container = document.getElementById('toastContainer');
