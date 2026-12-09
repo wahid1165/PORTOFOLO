@@ -3,735 +3,972 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio — Projects</title>
+  <title>Wahid — Full-Stack Developer &amp; Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Instrument Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            surface: {
+              deep: '#11100e',
+              base: '#151412',
+              card: '#1c1a17',
+              raised: '#25221e',
+            },
+            ink: {
+              primary: '#efe9de',
+              secondary: '#aaa398',
+              muted: '#8f897e',
+            },
+            accent: {
+              DEFAULT: '#e87b35',
+              hover: '#f08a48',
+              soft: 'rgba(232, 123, 53, 0.14)',
+            },
+            semantic: {
+              positive: '#4cc38a',
+              negative: '#e5484d',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { font-family: 'Inter', sans-serif; font-feature-settings: "cv02","cv03","cv04","cv11"; }
-    body { background: #050505; color: #FFFFFF; overflow-x: hidden; }
-    ::selection { background: rgba(249,115,22,0.3); color: #FDBA74; }
-
-    /* Scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #050505; }
-    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
-
-    /* Reveal animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px) scale(0.98);
-      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-      filter: blur(10px);
+    :root {
+      --bg-deep: #11100e;
+      --bg-base: #151412;
+      --bg-card: #1c1a17;
+      --bg-raised: #25221e;
+      --hairline: rgba(239, 233, 222, 0.08);
+      --hairline-strong: rgba(239, 233, 222, 0.16);
+      --ink-primary: #efe9de;
+      --ink-secondary: #aaa398;
+      --ink-muted: #8f897e;
+      --accent: #e87b35;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      filter: blur(0);
-    }
-    .delay-100 { transition-delay: 100ms; }
-    .delay-200 { transition-delay: 200ms; }
-    .delay-300 { transition-delay: 300ms; }
-    .delay-400 { transition-delay: 400ms; }
-    .delay-500 { transition-delay: 500ms; }
 
-    /* Hero glow */
-    .hero-glow {
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-base);
+      color: var(--ink-primary);
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: rgba(232, 123, 53, 0.28);
+      color: #efe9de;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hairlines & surfaces */
+    .hairline {
+      border-color: var(--hairline);
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--hairline);
+      box-shadow: inset 0 1px 0 rgba(239, 233, 222, 0.04);
+    }
+
+    .surface-raised {
+      background-color: var(--bg-raised);
+      border: 1px solid var(--hairline);
+    }
+
+    /* Architectural corner ticks (signature detail) */
+    .frame-ticks {
+      position: relative;
+    }
+    .frame-ticks::before,
+    .frame-ticks::after {
+      content: '';
       position: absolute;
-      width: 800px;
-      height: 500px;
-      border-radius: 50%;
-      filter: blur(120px);
-      opacity: 0.4;
+      width: 8px;
+      height: 8px;
       pointer-events: none;
+      border-color: rgba(232, 123, 53, 0.55);
+    }
+    .frame-ticks::before {
+      top: -1px;
+      left: -1px;
+      border-top: 1px solid;
+      border-left: 1px solid;
+      border-top-left-radius: 4px;
+    }
+    .frame-ticks::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 1px solid;
+      border-right: 1px solid;
+      border-bottom-right-radius: 4px;
     }
 
-    /* Gradient text */
-    .gradient-text {
-      background: linear-gradient(to bottom, #FFFFFF, #FFFFFF, rgba(255,255,255,0.5));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    /* Subtle ambient tungsten washes */
+    .hero-ambient {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 55% 48% at 74% 26%, rgba(232, 123, 53, 0.085), transparent 72%),
+        radial-gradient(ellipse 40% 35% at 18% 12%, rgba(239, 233, 222, 0.03), transparent 70%);
     }
 
-    /* Card hover */
+    .contact-ambient {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 52% 55% at 24% 48%, rgba(232, 123, 53, 0.06), transparent 72%);
+    }
+
+    /* Live availability pulse */
+    @keyframes statusPing {
+      0% { transform: scale(1); opacity: 0.65; }
+      75%, 100% { transform: scale(2.2); opacity: 0; }
+    }
+    .status-ping {
+      animation: statusPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    /* Interactive states */
+    .btn-primary {
+      background-color: var(--ink-primary);
+      color: var(--bg-base);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 2px rgba(0, 0, 0, 0.35);
+      transition: background-color 180ms var(--ease), transform 140ms var(--ease), box-shadow 180ms var(--ease);
+    }
+    .btn-primary:hover {
+      background-color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 20px -6px rgba(239, 233, 222, 0.25);
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+    .btn-primary .btn-arrow {
+      transition: transform 200ms var(--ease);
+    }
+    .btn-primary:hover .btn-arrow {
+      transform: translateY(2px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--hairline-strong);
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease), transform 140ms var(--ease);
+    }
+    .btn-secondary:hover {
+      background-color: var(--bg-raised);
+      border-color: rgba(239, 233, 222, 0.28);
+    }
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
     .project-card {
-      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      transition:
+        transform 280ms var(--ease),
+        border-color 220ms var(--ease),
+        background-color 220ms var(--ease),
+        box-shadow 280ms var(--ease);
     }
-    .project-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(255,255,255,0.12);
+    .project-card:hover,
+    .project-card.reveal.active:hover {
+      transform: translateY(-4px);
+      border-color: var(--hairline-strong);
+      background-color: #201e1a;
+      box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(232, 123, 53, 0.08);
     }
-    .project-card:hover .card-image {
-      transform: scale(1.05);
-    }
-    .project-card:hover .card-overlay {
-      opacity: 1;
+    .project-card .card-arrow {
+      transition: transform 220ms var(--ease), color 220ms var(--ease);
     }
     .project-card:hover .card-arrow {
-      transform: translateX(4px);
-      opacity: 1;
+      transform: translate(2px, -2px);
+      color: var(--accent);
     }
-    .card-image {
-      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .card-overlay {
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-    .card-arrow {
-      transform: translateX(-8px);
-      opacity: 0;
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    .project-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
-    /* Filter button */
+    .inspect-link .card-arrow {
+      transition: transform 200ms var(--ease), color 200ms var(--ease);
+    }
+    .inspect-link:hover .card-arrow {
+      transform: translate(2px, -2px);
+      color: var(--accent);
+    }
+
     .filter-btn {
-      transition: all 0.3s ease;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform 140ms var(--ease);
     }
     .filter-btn.active {
-      background: #FFFFFF;
-      color: #000000;
+      background-color: var(--ink-primary);
+      color: var(--bg-base);
+      border-color: var(--ink-primary);
     }
     .filter-btn:not(.active):hover {
-      background: rgba(255,255,255,0.08);
+      background-color: var(--bg-raised);
+      color: var(--ink-primary);
+    }
+    .filter-btn:active {
+      transform: scale(0.97);
     }
 
-    /* Nav blur */
-    .nav-blur {
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+    .workbench-tab {
+      transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+    }
+    .workbench-tab[aria-selected="true"] {
+      background-color: var(--bg-raised);
+      color: var(--ink-primary);
+      border-color: var(--hairline-strong);
+      box-shadow: inset 0 1px 0 rgba(239, 233, 222, 0.08);
     }
 
-    /* Pulse dot */
-    @keyframes ping {
-      75%, 100% { transform: scale(2); opacity: 0; }
+    @keyframes workbenchFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .ping { animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
-
-    /* Floating animation */
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
+    .workbench-fade {
+      animation: workbenchFade 240ms var(--ease) both;
     }
-    .float { animation: float 6s ease-in-out infinite; }
 
-    /* Marquee */
-    @keyframes marquee {
+    /* Smooth looping marquee with edge mask and hover pause */
+    .marquee-viewport {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    }
+    @keyframes marqueeScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
-    .marquee { animation: marquee 30s linear infinite; }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 36s linear infinite;
+      will-change: transform;
+    }
+    .marquee-viewport:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 560ms var(--ease), transform 560ms var(--ease);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-d1 { transition-delay: 70ms; }
+    .reveal-d2 { transition-delay: 140ms; }
+    .reveal-d3 { transition-delay: 210ms; }
+    .reveal-d4 { transition-delay: 280ms; }
+
+    /* Hero enters immediately on paint */
+    .hero-enter {
+      animation: heroFadeUp 520ms var(--ease) both;
+    }
+    .hero-enter-delay {
+      animation: heroFadeUp 560ms var(--ease) 100ms both;
+    }
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .hero-enter, .hero-enter-delay, .workbench-fade, .marquee-track, .status-ping {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
 
     /* Modal */
     .modal-backdrop {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease;
+      transition: opacity 200ms var(--ease);
     }
     .modal-backdrop.open {
       opacity: 1;
       pointer-events: auto;
     }
-    .modal-content {
-      transform: translateY(20px) scale(0.95);
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    .modal-panel {
+      transform: translateY(8px) scale(0.98);
+      transition: transform 240ms var(--ease);
     }
-    .modal-backdrop.open .modal-content {
+    .modal-backdrop.open .modal-panel {
       transform: translateY(0) scale(1);
     }
 
-    /* Stagger children */
-    .stagger-children .reveal:nth-child(1) { transition-delay: 0ms; }
-    .stagger-children .reveal:nth-child(2) { transition-delay: 80ms; }
-    .stagger-children .reveal:nth-child(3) { transition-delay: 160ms; }
-    .stagger-children .reveal:nth-child(4) { transition-delay: 240ms; }
-    .stagger-children .reveal:nth-child(5) { transition-delay: 320ms; }
-    .stagger-children .reveal:nth-child(6) { transition-delay: 400ms; }
-
     /* Toast */
-    @keyframes slideInRight {
-      from { transform: translateX(100%); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes slideOutRight {
-      from { transform: translateX(0); opacity: 1; }
-      to { transform: translateX(100%); opacity: 0; }
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-6px); }
     }
-    .toast-in { animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .toast-out { animation: slideOutRight 0.3s ease forwards; }
+    .toast-in { animation: toastIn 220ms var(--ease) forwards; }
+    .toast-out { animation: toastOut 180ms var(--ease) forwards; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb { background: rgba(239, 233, 222, 0.14); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(239, 233, 222, 0.24); }
   </style>
 </head>
-<body>
+<body class="font-sans text-[15px] leading-[22px] text-ink-primary bg-surface-base">
 
   <!-- Toast Container -->
-  <div id="toastContainer" class="fixed top-20 right-4 z-[100] flex flex-col gap-3"></div>
+  <div id="toastContainer" aria-live="polite" class="fixed top-20 right-6 z-[100] flex flex-col gap-2"></div>
 
   <!-- Navigation -->
-  <nav class="fixed top-0 left-0 right-0 z-50 nav-blur bg-[#050505]/80 border-b border-white/[0.06]">
-    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-      <!-- Logo -->
-      <a href="#" class="flex items-center gap-2.5 group">
-        <div class="relative">
-          <div class="w-5 h-5 rounded-md bg-gradient-to-tr from-orange-500 to-amber-400 flex items-center justify-center">
-            <span class="text-[10px] font-bold text-black">P</span>
-          </div>
-          <div class="absolute inset-0 rounded-md bg-gradient-to-tr from-orange-500 to-amber-400 opacity-0 group-hover:opacity-50 blur-md transition-opacity duration-500"></div>
-        </div>
-        <span class="text-sm font-medium tracking-tight">WAHID</span>
+  <header class="sticky top-0 z-50 bg-surface-base/90 backdrop-blur-md border-b hairline">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md">
+        <span class="w-6 h-6 rounded-md bg-surface-raised border hairline flex items-center justify-center font-mono text-[12px] font-medium text-accent">
+          w/
+        </span>
+        <span class="text-[17px] font-semibold tracking-[-0.02em] text-ink-primary">Wahid</span>
       </a>
 
-      <!-- Nav Links (Desktop) -->
-      <div class="hidden md:flex items-center gap-8">
-        <a href="#projects" class="text-xs font-medium text-slate-400 hover:text-white transition-colors duration-300">Projects</a>
-        <a href="#about" class="text-xs font-medium text-slate-400 hover:text-white transition-colors duration-300">About</a>
-        <a href="#skills" class="text-xs font-medium text-slate-400 hover:text-white transition-colors duration-300">Skills</a>
-        <a href="#contact" class="text-xs font-medium text-slate-400 hover:text-white transition-colors duration-300">Contact</a>
-      </div>
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-8">
+        <a href="#projects" class="text-[14px] text-ink-secondary hover:text-ink-primary transition-colors duration-150">Projects</a>
+        <a href="#about" class="text-[14px] text-ink-secondary hover:text-ink-primary transition-colors duration-150">About</a>
+        <a href="#skills" class="text-[14px] text-ink-secondary hover:text-ink-primary transition-colors duration-150">Stack</a>
+        <a href="#contact" class="text-[14px] text-ink-secondary hover:text-ink-primary transition-colors duration-150">Contact</a>
+      </nav>
 
-      <!-- Right side -->
+      <!-- Right controls -->
       <div class="flex items-center gap-4">
-        <div class="flex items-center gap-2">
-          <div class="relative w-2 h-2">
-            <div class="absolute inset-0 rounded-full bg-emerald-500"></div>
-            <div class="absolute inset-0 rounded-full bg-emerald-500 ping"></div>
-          </div>
-          <span class="text-xs text-slate-500 hidden sm:inline">Available for work</span>
+        <div class="hidden sm:flex items-center gap-2 text-[13px] text-ink-muted">
+          <span class="relative flex w-2 h-2" aria-hidden="true">
+            <span class="status-ping absolute inset-0 rounded-full bg-semantic-positive"></span>
+            <span class="relative w-2 h-2 rounded-full bg-semantic-positive"></span>
+          </span>
+          <span>Available for work</span>
         </div>
-        <a href="#contact" class="bg-white text-black text-xs font-semibold px-4 py-2 rounded-full hover:bg-slate-200 transition-all duration-150" style="box-shadow: 0 0 20px rgba(255,255,255,0.1);">
-          Hire Me
+        <a href="#contact" class="btn-primary h-9 px-4 rounded-lg text-[13px] font-medium inline-flex items-center justify-center">
+          Hire me
         </a>
-        <!-- Mobile menu button -->
-        <button id="mobileMenuBtn" class="md:hidden text-slate-400 hover:text-white transition-colors">
-          <span class="iconify" data-icon="lucide:menu" data-width="20"></span>
+        <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation menu" class="md:hidden w-9 h-9 rounded-lg border hairline bg-surface-card text-ink-secondary hover:text-ink-primary flex items-center justify-center transition-colors duration-150">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
         </button>
       </div>
     </div>
 
     <!-- Mobile Menu -->
-    <div id="mobileMenu" class="md:hidden hidden border-t border-white/[0.06] bg-[#0A0A0A]/95 nav-blur">
-      <div class="px-6 py-4 flex flex-col gap-4">
-        <a href="#projects" class="text-sm text-slate-400 hover:text-white transition-colors" onclick="closeMobileMenu()">Projects</a>
-        <a href="#about" class="text-sm text-slate-400 hover:text-white transition-colors" onclick="closeMobileMenu()">About</a>
-        <a href="#skills" class="text-sm text-slate-400 hover:text-white transition-colors" onclick="closeMobileMenu()">Skills</a>
-        <a href="#contact" class="text-sm text-slate-400 hover:text-white transition-colors" onclick="closeMobileMenu()">Contact</a>
+    <div id="mobileMenu" class="hidden md:hidden border-t hairline bg-surface-deep">
+      <div class="px-6 py-4 flex flex-col gap-1">
+        <a href="#projects" onclick="closeMobileMenu()" class="h-10 flex items-center text-[14px] text-ink-secondary hover:text-ink-primary">Projects</a>
+        <a href="#about" onclick="closeMobileMenu()" class="h-10 flex items-center text-[14px] text-ink-secondary hover:text-ink-primary">About</a>
+        <a href="#skills" onclick="closeMobileMenu()" class="h-10 flex items-center text-[14px] text-ink-secondary hover:text-ink-primary">Stack</a>
+        <a href="#contact" onclick="closeMobileMenu()" class="h-10 flex items-center text-[14px] text-ink-secondary hover:text-ink-primary">Contact</a>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- Hero Section -->
-  <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 text-center overflow-hidden">
-    <!-- Background glows -->
-    <div class="hero-glow bg-orange-500/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
-    <div class="hero-glow bg-amber-500/10 top-1/3 left-1/3 -translate-x-1/2 -translate-y-1/2" style="width:500px;height:300px;"></div>
+  <main>
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden py-12 md:py-24 lg:py-28">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
 
-    <div class="relative max-w-4xl mx-auto px-6">
-      <!-- Badge -->
-      <div class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/[0.1] bg-white/[0.03] mb-8">
-        <div class="relative w-1.5 h-1.5">
-          <div class="absolute inset-0 rounded-full bg-orange-500"></div>
-          <div class="absolute inset-0 rounded-full bg-orange-500 ping"></div>
-        </div>
-        <span class="text-xs font-medium text-slate-400">Full-Stack Developer & Designer</span>
-      </div>
+          <!-- Left: Copy & Actions -->
+          <div class="lg:col-span-6 hero-enter">
+            <div class="flex items-center gap-3 mb-6">
+              <span class="w-6 h-px bg-accent" aria-hidden="true"></span>
+              <span class="font-mono text-[12px] text-ink-secondary">Full-stack developer &amp; designer</span>
+            </div>
 
-      <!-- Heading -->
-      <h1 class="reveal delay-100 text-5xl md:text-7xl font-semibold tracking-tighter leading-[1] gradient-text mb-6">
-        I build things<br />that matter
-      </h1>
+            <h1 class="text-[36px] sm:text-[48px] lg:text-[58px] font-medium leading-[1.04] tracking-[-0.03em] text-ink-primary mb-6">
+              Web apps, APIs, and design systems built end to end
+            </h1>
 
-      <!-- Subtitle -->
-      <p class="reveal delay-200 text-lg md:text-xl font-light text-slate-400 leading-relaxed tracking-wide max-w-2xl mx-auto mb-10">
-        Crafting digital experiences with clean code, thoughtful design, and relentless attention to detail. Here's a collection of my work.
-      </p>
+            <p class="text-[18px] leading-[28px] text-ink-secondary max-w-[34rem] mb-8">
+              I design product interfaces and engineer the backends behind them, working across React, TypeScript, Node.js, Python, and PostgreSQL.
+            </p>
 
-      <!-- CTA Buttons -->
-      <div class="reveal delay-300 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#projects" class="group bg-white text-black text-sm font-semibold px-8 py-3.5 rounded-full hover:bg-slate-200 transition-all duration-150 flex items-center gap-2" style="box-shadow: 0 0 20px rgba(255,255,255,0.1);">
-          View Projects
-          <span class="iconify card-arrow" data-icon="lucide:arrow-down" data-width="16"></span>
-        </a>
-        <a href="#contact" class="text-sm font-medium text-slate-400 hover:text-white px-8 py-3.5 rounded-full border border-white/[0.1] hover:border-white/[0.2] transition-all duration-300">
-          Get in Touch
-        </a>
-      </div>
+            <!-- CTA pair -->
+            <div class="flex flex-wrap items-center gap-3 mb-12">
+              <a href="#projects" class="btn-primary h-11 px-5 rounded-lg text-[14px] font-medium inline-flex items-center gap-2">
+                <span>View projects</span>
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14"></path>
+                  <path d="m19 12-7 7-7-7"></path>
+                </svg>
+              </a>
+              <a href="#contact" class="btn-secondary h-11 px-5 rounded-lg text-[14px] font-medium inline-flex items-center">
+                Get in touch
+              </a>
+            </div>
 
-      <!-- Stats -->
-      <div class="reveal delay-400 flex items-center justify-center gap-8 md:gap-16 mt-16 pt-8 border-t border-white/[0.06]">
-        <div class="text-center">
-          <div class="text-2xl md:text-3xl font-semibold tracking-tight">12+</div>
-          <div class="text-xs text-slate-500 mt-1">Projects</div>
-        </div>
-        <div class="w-px h-8 bg-white/[0.1]"></div>
-        <div class="text-center">
-          <div class="text-2xl md:text-3xl font-semibold tracking-tight">3+</div>
-          <div class="text-xs text-slate-500 mt-1">Years Exp</div>
-        </div>
-        <div class="w-px h-8 bg-white/[0.1]"></div>
-        <div class="text-center">
-          <div class="text-2xl md:text-3xl font-semibold tracking-tight">8+</div>
-          <div class="text-xs text-slate-500 mt-1">Tech Stack</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tech Marquee -->
-  <section class="border-y border-white/[0.06] py-4 overflow-hidden">
-    <div class="marquee flex items-center gap-8 whitespace-nowrap">
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">React</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">Next.js</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">TypeScript</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">Node.js</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">Python</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">Tailwind CSS</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">Figma</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">PostgreSQL</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">Docker</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">AWS</span>
-      <span class="text-slate-700">✦</span>
-      <!-- Duplicate for seamless loop -->
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">React</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">Next.js</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">TypeScript</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">Node.js</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">Python</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">Tailwind CSS</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">Figma</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">PostgreSQL</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">Docker</span>
-      <span class="text-slate-700">✦</span>
-      <span class="text-xs text-slate-600 font-medium tracking-widest uppercase">AWS</span>
-      <span class="text-slate-700">✦</span>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects" class="py-24 md:py-32">
-    <div class="max-w-7xl mx-auto px-6">
-      <!-- Section Header -->
-      <div class="reveal max-w-3xl mb-12">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-8 h-px bg-orange-500"></div>
-          <span class="text-[10px] font-semibold uppercase tracking-widest text-orange-500">Selected Work</span>
-        </div>
-        <h2 class="text-3xl md:text-5xl font-semibold tracking-tight gradient-text mb-4">Projects</h2>
-        <p class="text-base font-light text-slate-400 leading-relaxed">A curated selection of projects I've designed and developed. Each one taught me something new.</p>
-      </div>
-
-      <!-- Filter Buttons -->
-      <div class="reveal delay-100 flex flex-wrap gap-2 mb-10">
-        <button class="filter-btn active text-xs font-medium px-4 py-2 rounded-full border border-white/[0.1]" data-filter="all">All</button>
-        <button class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-white/[0.1] text-slate-400" data-filter="web">Web App</button>
-        <button class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-white/[0.1] text-slate-400" data-filter="mobile">Mobile</button>
-        <button class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-white/[0.1] text-slate-400" data-filter="design">Design</button>
-        <button class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-white/[0.1] text-slate-400" data-filter="api">API / Backend</button>
-      </div>
-
-      <!-- Projects Grid -->
-      <div id="projectsGrid" class="stagger-children grid grid-cols-1 md:grid-cols-2 gap-6">
-
-        <!-- Project 1 -->
-        <div class="reveal project-card group rounded-2xl border border-white/[0.06] bg-[#0A0A0A] overflow-hidden cursor-pointer" data-category="web" onclick="openModal(0)">
-          <div class="relative overflow-hidden aspect-video">
-            <img src="https://picsum.photos/seed/dashboard-saas/800/450.jpg" alt="SaaS Dashboard" class="card-image w-full h-full object-cover" />
-            <div class="card-overlay absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent flex items-end p-6">
-              <div class="flex items-center gap-2 text-sm font-medium text-orange-400">
-                <span>View Details</span>
-                <span class="iconify card-arrow" data-icon="lucide:arrow-right" data-width="14"></span>
+            <!-- Quiet tabular metrics -->
+            <div class="grid grid-cols-3 gap-6 pt-6 border-t hairline max-w-md">
+              <div>
+                <div class="text-[28px] font-medium leading-none tracking-[-0.02em] text-ink-primary tabular-nums">12+</div>
+                <div class="text-[13px] text-ink-muted mt-2">Projects shipped</div>
+              </div>
+              <div>
+                <div class="text-[28px] font-medium leading-none tracking-[-0.02em] text-ink-primary tabular-nums">3+</div>
+                <div class="text-[13px] text-ink-muted mt-2">Years experience</div>
+              </div>
+              <div>
+                <div class="text-[28px] font-medium leading-none tracking-[-0.02em] text-ink-primary tabular-nums">8+</div>
+                <div class="text-[13px] text-ink-muted mt-2">Core tools</div>
               </div>
             </div>
           </div>
-          <div class="p-6">
-            <div class="flex items-start justify-between mb-3">
-              <h3 class="text-xl font-medium tracking-tight">SaaS Analytics Dashboard</h3>
-              <span class="iconify text-slate-600 group-hover:text-orange-500 transition-colors duration-300 mt-1" data-icon="lucide:arrow-up-right" data-width="18"></span>
-            </div>
-            <p class="text-sm font-light text-slate-400 leading-relaxed mb-4">Real-time analytics platform with interactive charts, user segmentation, and automated reporting for SaaS companies.</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">Next.js</span>
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">TypeScript</span>
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">D3.js</span>
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">PostgreSQL</span>
-            </div>
-          </div>
-        </div>
 
-        <!-- Project 2 -->
-        <div class="reveal project-card group rounded-2xl border border-white/[0.06] bg-[#0A0A0A] overflow-hidden cursor-pointer" data-category="mobile" onclick="openModal(1)">
-          <div class="relative overflow-hidden aspect-video">
-            <img src="https://picsum.photos/seed/fitness-app-ui/800/450.jpg" alt="Fitness App" class="card-image w-full h-full object-cover" />
-            <div class="card-overlay absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent flex items-end p-6">
-              <div class="flex items-center gap-2 text-sm font-medium text-orange-400">
-                <span>View Details</span>
-                <span class="iconify card-arrow" data-icon="lucide:arrow-right" data-width="14"></span>
+          <!-- Right: Interactive Featured Workbench Preview -->
+          <div class="lg:col-span-6 hero-enter-delay">
+            <div class="frame-ticks surface-card rounded-2xl p-3">
+              <!-- Workbench Chrome Header -->
+              <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 mb-2 border-b hairline">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+                  <span class="font-mono text-[12px] text-ink-secondary">Selected builds</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1" role="tablist" aria-label="Featured work previews">
+                  <button type="button" role="tab" aria-selected="true" data-workbench="0" class="workbench-tab h-7 px-2.5 rounded-md border border-transparent font-mono text-[12px] whitespace-nowrap text-ink-muted hover:text-ink-primary">
+                    01 Analytics
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" data-workbench="3" class="workbench-tab h-7 px-2.5 rounded-md border border-transparent font-mono text-[12px] whitespace-nowrap text-ink-muted hover:text-ink-primary">
+                    04 Payments
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" data-workbench="5" class="workbench-tab h-7 px-2.5 rounded-md border border-transparent font-mono text-[12px] whitespace-nowrap text-ink-muted hover:text-ink-primary">
+                    06 AI Chat
+                  </button>
+                </div>
+              </div>
+
+              <!-- Dynamic Preview Stage -->
+              <div id="workbenchStage" class="rounded-xl bg-surface-deep border hairline p-5 min-h-[340px] flex flex-col justify-between">
+                <!-- Populated by JS (defaults to 01 SaaS Analytics Dashboard) -->
+              </div>
+
+              <!-- Workbench Footer Bar -->
+              <div class="flex items-center justify-between px-3 pt-3 pb-1 text-[12px]">
+                <span id="workbenchMeta" class="font-mono text-ink-muted">Next.js · TypeScript · D3.js · PostgreSQL</span>
+                <button id="workbenchInspectBtn" type="button" onclick="openModal(0)" class="inspect-link text-ink-secondary hover:text-ink-primary inline-flex items-center gap-1.5 font-medium transition-colors duration-150">
+                  <span>Inspect case study</span>
+                  <svg class="card-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </button>
               </div>
             </div>
           </div>
-          <div class="p-6">
-            <div class="flex items-start justify-between mb-3">
-              <h3 class="text-xl font-medium tracking-tight">Fitness Tracking App</h3>
-              <span class="iconify text-slate-600 group-hover:text-orange-500 transition-colors duration-300 mt-1" data-icon="lucide:arrow-up-right" data-width="18"></span>
-            </div>
-            <p class="text-sm font-light text-slate-400 leading-relaxed mb-4">Cross-platform mobile app for workout tracking, nutrition planning, and progress visualization with AI-powered recommendations.</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">React Native</span>
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">Expo</span>
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">Firebase</span>
-            </div>
-          </div>
-        </div>
 
-        <!-- Project 3 -->
-        <div class="reveal project-card group rounded-2xl border border-white/[0.06] bg-[#0A0A0A] overflow-hidden cursor-pointer" data-category="design" onclick="openModal(2)">
-          <div class="relative overflow-hidden aspect-video">
-            <img src="https://picsum.photos/seed/brand-design-modern/800/450.jpg" alt="Brand Identity" class="card-image w-full h-full object-cover" />
-            <div class="card-overlay absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent flex items-end p-6">
-              <div class="flex items-center gap-2 text-sm font-medium text-orange-400">
-                <span>View Details</span>
-                <span class="iconify card-arrow" data-icon="lucide:arrow-right" data-width="14"></span>
-              </div>
-            </div>
-          </div>
-          <div class="p-6">
-            <div class="flex items-start justify-between mb-3">
-              <h3 class="text-xl font-medium tracking-tight">FinTech Brand Identity</h3>
-              <span class="iconify text-slate-600 group-hover:text-orange-500 transition-colors duration-300 mt-1" data-icon="lucide:arrow-up-right" data-width="18"></span>
-            </div>
-            <p class="text-sm font-light text-slate-400 leading-relaxed mb-4">Complete brand identity system for a financial technology startup including logo, typography, color system, and design system.</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">Figma</span>
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">Illustrator</span>
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">Design System</span>
-            </div>
-          </div>
         </div>
-
-        <!-- Project 4 -->
-        <div class="reveal project-card group rounded-2xl border border-white/[0.06] bg-[#0A0A0A] overflow-hidden cursor-pointer" data-category="api" onclick="openModal(3)">
-          <div class="relative overflow-hidden aspect-video">
-            <img src="https://picsum.photos/seed/api-code-server/800/450.jpg" alt="API Platform" class="card-image w-full h-full object-cover" />
-            <div class="card-overlay absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent flex items-end p-6">
-              <div class="flex items-center gap-2 text-sm font-medium text-orange-400">
-                <span>View Details</span>
-                <span class="iconify card-arrow" data-icon="lucide:arrow-right" data-width="14"></span>
-              </div>
-            </div>
-          </div>
-          <div class="p-6">
-            <div class="flex items-start justify-between mb-3">
-              <h3 class="text-xl font-medium tracking-tight">Payment Gateway API</h3>
-              <span class="iconify text-slate-600 group-hover:text-orange-500 transition-colors duration-300 mt-1" data-icon="lucide:arrow-up-right" data-width="18"></span>
-            </div>
-            <p class="text-sm font-light text-slate-400 leading-relaxed mb-4">RESTful payment processing API with Stripe integration, webhooks, idempotency keys, and comprehensive documentation.</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">Node.js</span>
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">Express</span>
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">Stripe</span>
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">Redis</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 5 -->
-        <div class="reveal project-card group rounded-2xl border border-white/[0.06] bg-[#0A0A0A] overflow-hidden cursor-pointer" data-category="web" onclick="openModal(4)">
-          <div class="relative overflow-hidden aspect-video">
-            <img src="https://picsum.photos/seed/ecommerce-store-dark/800/450.jpg" alt="E-Commerce" class="card-image w-full h-full object-cover" />
-            <div class="card-overlay absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent flex items-end p-6">
-              <div class="flex items-center gap-2 text-sm font-medium text-orange-400">
-                <span>View Details</span>
-                <span class="iconify card-arrow" data-icon="lucide:arrow-right" data-width="14"></span>
-              </div>
-            </div>
-          </div>
-          <div class="p-6">
-            <div class="flex items-start justify-between mb-3">
-              <h3 class="text-xl font-medium tracking-tight">E-Commerce Platform</h3>
-              <span class="iconify text-slate-600 group-hover:text-orange-500 transition-colors duration-300 mt-1" data-icon="lucide:arrow-up-right" data-width="18"></span>
-            </div>
-            <p class="text-sm font-light text-slate-400 leading-relaxed mb-4">Full-featured online store with cart, checkout, payment, inventory management, and an admin dashboard for merchants.</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">React</span>
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">Node.js</span>
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">MongoDB</span>
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">Stripe</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 6 -->
-        <div class="reveal project-card group rounded-2xl border border-white/[0.06] bg-[#0A0A0A] overflow-hidden cursor-pointer" data-category="web" onclick="openModal(5)">
-          <div class="relative overflow-hidden aspect-video">
-            <img src="https://picsum.photos/seed/ai-chatbot-interface/800/450.jpg" alt="AI Chatbot" class="card-image w-full h-full object-cover" />
-            <div class="card-overlay absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent flex items-end p-6">
-              <div class="flex items-center gap-2 text-sm font-medium text-orange-400">
-                <span>View Details</span>
-                <span class="iconify card-arrow" data-icon="lucide:arrow-right" data-width="14"></span>
-              </div>
-            </div>
-          </div>
-          <div class="p-6">
-            <div class="flex items-start justify-between mb-3">
-              <h3 class="text-xl font-medium tracking-tight">AI Chatbot Platform</h3>
-              <span class="iconify text-slate-600 group-hover:text-orange-500 transition-colors duration-300 mt-1" data-icon="lucide:arrow-up-right" data-width="18"></span>
-            </div>
-            <p class="text-sm font-light text-slate-400 leading-relaxed mb-4">Conversational AI platform with custom model training, multi-channel deployment, and real-time conversation analytics.</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">Python</span>
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">FastAPI</span>
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">OpenAI</span>
-              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">React</span>
-            </div>
-          </div>
-        </div>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- About Section -->
-  <section id="about" class="py-24 md:py-32 border-t border-white/[0.06]">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
-        <!-- Image -->
-        <div class="reveal relative">
-          <div class="rounded-2xl overflow-hidden border border-white/[0.06]">
-            <img src="https://picsum.photos/seed/developer-portrait-studio/600/700.jpg" alt="About Me" class="w-full h-[400px] md:h-[500px] object-cover" />
+    <!-- Looping Tech Marquee -->
+    <section aria-label="Core technologies" class="border-y hairline bg-surface-deep/60">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="marquee-viewport py-4">
+          <div class="marquee-track font-mono text-[12px] text-ink-muted">
+            <div class="flex items-center gap-7 pr-7 whitespace-nowrap">
+              <span>React</span>
+              <span class="text-accent/60" aria-hidden="true">/</span>
+              <span>Next.js</span>
+              <span class="text-accent/60" aria-hidden="true">/</span>
+              <span>TypeScript</span>
+              <span class="text-accent/60" aria-hidden="true">/</span>
+              <span>Node.js</span>
+              <span class="text-accent/60" aria-hidden="true">/</span>
+              <span>Python</span>
+              <span class="text-accent/60" aria-hidden="true">/</span>
+              <span>Tailwind CSS</span>
+              <span class="text-accent/60" aria-hidden="true">/</span>
+              <span>Figma</span>
+              <span class="text-accent/60" aria-hidden="true">/</span>
+              <span>PostgreSQL</span>
+              <span class="text-accent/60" aria-hidden="true">/</span>
+              <span>Docker</span>
+              <span class="text-accent/60" aria-hidden="true">/</span>
+              <span>AWS</span>
+              <span class="text-accent/60" aria-hidden="true">/</span>
+            </div>
+            <div class="flex items-center gap-7 pr-7 whitespace-nowrap" aria-hidden="true">
+              <span>React</span>
+              <span class="text-accent/60">/</span>
+              <span>Next.js</span>
+              <span class="text-accent/60">/</span>
+              <span>TypeScript</span>
+              <span class="text-accent/60">/</span>
+              <span>Node.js</span>
+              <span class="text-accent/60">/</span>
+              <span>Python</span>
+              <span class="text-accent/60">/</span>
+              <span>Tailwind CSS</span>
+              <span class="text-accent/60">/</span>
+              <span>Figma</span>
+              <span class="text-accent/60">/</span>
+              <span>PostgreSQL</span>
+              <span class="text-accent/60">/</span>
+              <span>Docker</span>
+              <span class="text-accent/60">/</span>
+              <span>AWS</span>
+              <span class="text-accent/60">/</span>
+            </div>
           </div>
-          <!-- Floating badge -->
-          <div class="float absolute -bottom-4 -right-4 bg-[#0A0A0A] border border-white/[0.1] rounded-xl px-5 py-3 nav-blur">
-            <div class="text-2xl font-semibold tracking-tight text-orange-500">3+</div>
-            <div class="text-[10px] font-medium uppercase tracking-wider text-slate-500">Years of<br/>Experience</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 md:py-28">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+        <!-- Section Header + Filter Row -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 reveal">
+          <div class="max-w-xl">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="font-mono text-[12px] text-accent tabular-nums">01</span>
+              <span class="w-6 h-px bg-accent/60" aria-hidden="true"></span>
+              <span class="font-mono text-[12px] text-ink-secondary">Selected work</span>
+            </div>
+            <h2 class="text-[28px] md:text-[36px] font-medium leading-[1.15] tracking-[-0.02em] text-ink-primary mb-3">
+              Projects
+            </h2>
+            <p class="text-[15px] text-ink-secondary">
+              Six builds spanning web apps, mobile tracking, brand systems, and payment infrastructure
+            </p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn active h-9 px-3.5 rounded-lg border hairline text-[13px] font-medium" data-filter="all">All</button>
+            <button type="button" class="filter-btn h-9 px-3.5 rounded-lg border hairline text-[13px] font-medium text-ink-secondary" data-filter="web">Web app</button>
+            <button type="button" class="filter-btn h-9 px-3.5 rounded-lg border hairline text-[13px] font-medium text-ink-secondary" data-filter="mobile">Mobile</button>
+            <button type="button" class="filter-btn h-9 px-3.5 rounded-lg border hairline text-[13px] font-medium text-ink-secondary" data-filter="design">Design</button>
+            <button type="button" class="filter-btn h-9 px-3.5 rounded-lg border hairline text-[13px] font-medium text-ink-secondary" data-filter="api">API / Backend</button>
           </div>
         </div>
 
-        <!-- Content -->
-        <div>
-          <div class="reveal flex items-center gap-3 mb-4">
-            <div class="w-8 h-px bg-orange-500"></div>
-            <span class="text-[10px] font-semibold uppercase tracking-widest text-orange-500">About Me</span>
+        <!-- Projects Grid (Lead card spans 2 cols on desktop when All is active) -->
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Cards rendered cleanly from single source of truth in JS so visual previews and modals stay in sync -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-28 border-t hairline">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+          <!-- Left: Structured Engineer Spec / Workspace Snapshot (replaces stock portrait + floating card) -->
+          <div class="lg:col-span-5 reveal">
+            <div class="frame-ticks surface-card rounded-2xl p-6">
+              <div class="flex items-center justify-between pb-4 mb-5 border-b hairline">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-surface-raised border hairline flex items-center justify-center font-mono text-[14px] font-medium text-accent">
+                    W
+                  </div>
+                  <div>
+                    <div class="text-[15px] font-medium text-ink-primary">Wahid</div>
+                    <div class="text-[13px] text-ink-muted">Full-stack developer &amp; designer</div>
+                  </div>
+                </div>
+                <span class="font-mono text-[12px] text-semantic-positive tabular-nums">Open to work</span>
+              </div>
+
+              <dl class="space-y-4 text-[14px]">
+                <div class="flex items-baseline justify-between gap-4 pb-3 border-b hairline">
+                  <dt class="text-ink-muted">Experience</dt>
+                  <dd class="font-mono text-ink-primary tabular-nums">3+ years</dd>
+                </div>
+                <div class="flex items-baseline justify-between gap-4 pb-3 border-b hairline">
+                  <dt class="text-ink-muted">Primary stack</dt>
+                  <dd class="font-mono text-ink-primary text-right">TypeScript, Next.js, Python</dd>
+                </div>
+                <div class="flex items-baseline justify-between gap-4 pb-3 border-b hairline">
+                  <dt class="text-ink-muted">Design tooling</dt>
+                  <dd class="font-mono text-ink-primary text-right">Figma, Design Systems</dd>
+                </div>
+                <div class="flex items-baseline justify-between gap-4 pb-3 border-b hairline">
+                  <dt class="text-ink-muted">Focus areas</dt>
+                  <dd class="text-ink-primary text-right">Product UI, APIs, Data apps</dd>
+                </div>
+                <div class="flex items-baseline justify-between gap-4">
+                  <dt class="text-ink-muted">Inquiry channel</dt>
+                  <dd class="font-mono text-ink-primary text-right">WhatsApp / Direct</dd>
+                </div>
+              </dl>
+
+              <div class="mt-6 pt-4 border-t hairline flex items-center justify-between text-[12px] font-mono text-ink-muted">
+                <span>Portfolio spec</span>
+                <span class="tabular-nums">Rev 2026</span>
+              </div>
+            </div>
           </div>
-          <h2 class="reveal delay-100 text-3xl md:text-4xl font-semibold tracking-tight gradient-text mb-6">Passionate about building great products</h2>
-          <p class="reveal delay-200 text-base font-light text-slate-400 leading-relaxed mb-4">
-            I'm a full-stack developer with a keen eye for design. I specialize in creating performant web applications that are not only functional but also beautiful and intuitive to use.
+
+          <!-- Right: Narrative & Practice -->
+          <div class="lg:col-span-7 reveal reveal-d1">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="font-mono text-[12px] text-accent tabular-nums">02</span>
+              <span class="w-6 h-px bg-accent/60" aria-hidden="true"></span>
+              <span class="font-mono text-[12px] text-ink-secondary">About</span>
+            </div>
+
+            <h2 class="text-[28px] md:text-[36px] font-medium leading-[1.15] tracking-[-0.02em] text-ink-primary mb-6">
+              Engineering and interface design under one roof
+            </h2>
+
+            <div class="space-y-4 text-[15px] leading-[24px] text-ink-secondary max-w-2xl mb-10">
+              <p>
+                I'm a full-stack developer with a background in interface design. I build web applications that stay fast under real load while keeping every interaction deliberate and legible.
+              </p>
+              <p>
+                Outside client and product work, I explore new tooling, contribute to open-source software, and write about practical architecture and UI engineering.
+              </p>
+            </div>
+
+            <!-- Practice grid (uniform stroke 1.5 icons, equal padding) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="surface-card rounded-xl p-5">
+                <div class="flex items-center gap-2.5 mb-2">
+                  <svg class="text-ink-secondary shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                  <div class="text-[15px] font-medium text-ink-primary">Maintainable code</div>
+                </div>
+                <p class="text-[13px] leading-[20px] text-ink-muted">Typed modules, automated tests, and documentation teams can pick up</p>
+              </div>
+
+              <div class="surface-card rounded-xl p-5">
+                <div class="flex items-center gap-2.5 mb-2">
+                  <svg class="text-ink-secondary shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <path d="M3 9h18"></path>
+                    <path d="M9 21V9"></path>
+                  </svg>
+                  <div class="text-[15px] font-medium text-ink-primary">Interface craft</div>
+                </div>
+                <p class="text-[13px] leading-[20px] text-ink-muted">Consistent spacing, accessible contrast, and responsive layouts</p>
+              </div>
+
+              <div class="surface-card rounded-xl p-5">
+                <div class="flex items-center gap-2.5 mb-2">
+                  <svg class="text-ink-secondary shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+                  </svg>
+                  <div class="text-[15px] font-medium text-ink-primary">End-to-end delivery</div>
+                </div>
+                <p class="text-[13px] leading-[20px] text-ink-muted">From database schema and API contracts to deployment pipelines</p>
+              </div>
+
+              <div class="surface-card rounded-xl p-5">
+                <div class="flex items-center gap-2.5 mb-2">
+                  <svg class="text-ink-secondary shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                  <div class="text-[15px] font-medium text-ink-primary">Direct collaboration</div>
+                </div>
+                <p class="text-[13px] leading-[20px] text-ink-muted">Clear milestones, written updates, and fast feedback loops</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack Section (structured 3-group index replacing 8 sticker tiles) -->
+    <section id="skills" class="py-20 md:py-28 border-t hairline">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="reveal max-w-xl mb-12">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="font-mono text-[12px] text-accent tabular-nums">03</span>
+            <span class="w-6 h-px bg-accent/60" aria-hidden="true"></span>
+            <span class="font-mono text-[12px] text-ink-secondary">Stack</span>
+          </div>
+          <h2 class="text-[28px] md:text-[36px] font-medium leading-[1.15] tracking-[-0.02em] text-ink-primary mb-3">
+            Tools I ship with
+          </h2>
+          <p class="text-[15px] text-ink-secondary">
+            Core languages, frameworks, and infrastructure used across production projects
           </p>
-          <p class="reveal delay-300 text-base font-light text-slate-400 leading-relaxed mb-8">
-            When I'm not coding, you'll find me exploring new technologies, contributing to open-source projects, or sharing knowledge through blog posts and community talks.
-          </p>
+        </div>
 
-          <!-- Highlights -->
-          <div class="reveal delay-400 grid grid-cols-2 gap-4">
-            <div class="p-4 rounded-xl border border-white/[0.06] bg-white/[0.02]">
-              <span class="iconify text-orange-500 mb-2" data-icon="lucide:code-2" data-width="20"></span>
-              <div class="text-sm font-medium mb-1">Clean Code</div>
-              <div class="text-xs text-slate-500 font-light">Maintainable, scalable, well-documented</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Column 1: Frontend -->
+          <div class="reveal reveal-d1 surface-card rounded-xl p-6">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b hairline">
+              <span class="text-[15px] font-medium text-ink-primary">Frontend &amp; UI</span>
+              <span class="font-mono text-[12px] text-ink-muted tabular-nums">04</span>
             </div>
-            <div class="p-4 rounded-xl border border-white/[0.06] bg-white/[0.02]">
-              <span class="iconify text-orange-500 mb-2" data-icon="lucide:palette" data-width="20"></span>
-              <div class="text-sm font-medium mb-1">Design Focused</div>
-              <div class="text-xs text-slate-500 font-light">Pixel-perfect, user-centric interfaces</div>
+            <ul class="divide-y hairline">
+              <li class="py-3 flex items-center justify-between">
+                <span class="text-[14px] text-ink-primary">React</span>
+                <span class="font-mono text-[12px] text-ink-muted">UI architecture</span>
+              </li>
+              <li class="py-3 flex items-center justify-between">
+                <span class="text-[14px] text-ink-primary">Next.js</span>
+                <span class="font-mono text-[12px] text-ink-muted">Full-stack SSR</span>
+              </li>
+              <li class="py-3 flex items-center justify-between">
+                <span class="text-[14px] text-ink-primary">TypeScript</span>
+                <span class="font-mono text-[12px] text-ink-muted">Type safety</span>
+              </li>
+              <li class="py-3 flex items-center justify-between">
+                <span class="text-[14px] text-ink-primary">Tailwind CSS</span>
+                <span class="font-mono text-[12px] text-ink-muted">Design tokens</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 2: Backend & Data -->
+          <div class="reveal reveal-d2 surface-card rounded-xl p-6">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b hairline">
+              <span class="text-[15px] font-medium text-ink-primary">Backend &amp; Data</span>
+              <span class="font-mono text-[12px] text-ink-muted tabular-nums">03</span>
             </div>
-            <div class="p-4 rounded-xl border border-white/[0.06] bg-white/[0.02]">
-              <span class="iconify text-orange-500 mb-2" data-icon="lucide:rocket" data-width="20"></span>
-              <div class="text-sm font-medium mb-1">Fast Delivery</div>
-              <div class="text-xs text-slate-500 font-light">Efficient workflows, on-time launches</div>
+            <ul class="divide-y hairline">
+              <li class="py-3 flex items-center justify-between">
+                <span class="text-[14px] text-ink-primary">Node.js</span>
+                <span class="font-mono text-[12px] text-ink-muted">REST &amp; webhooks</span>
+              </li>
+              <li class="py-3 flex items-center justify-between">
+                <span class="text-[14px] text-ink-primary">Python</span>
+                <span class="font-mono text-[12px] text-ink-muted">FastAPI &amp; ML</span>
+              </li>
+              <li class="py-3 flex items-center justify-between">
+                <span class="text-[14px] text-ink-primary">PostgreSQL</span>
+                <span class="font-mono text-[12px] text-ink-muted">Relational store</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Design & Infra -->
+          <div class="reveal reveal-d3 surface-card rounded-xl p-6">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b hairline">
+              <span class="text-[15px] font-medium text-ink-primary">Design &amp; Delivery</span>
+              <span class="font-mono text-[12px] text-ink-muted tabular-nums">03</span>
             </div>
-            <div class="p-4 rounded-xl border border-white/[0.06] bg-white/[0.02]">
-              <span class="iconify text-orange-500 mb-2" data-icon="lucide:message-circle" data-width="20"></span>
-              <div class="text-sm font-medium mb-1">Great Comm</div>
-              <div class="text-xs text-slate-500 font-light">Clear, responsive, collaborative</div>
-            </div>
+            <ul class="divide-y hairline">
+              <li class="py-3 flex items-center justify-between">
+                <span class="text-[14px] text-ink-primary">Figma</span>
+                <span class="font-mono text-[12px] text-ink-muted">Component systems</span>
+              </li>
+              <li class="py-3 flex items-center justify-between">
+                <span class="text-[14px] text-ink-primary">Docker</span>
+                <span class="font-mono text-[12px] text-ink-muted">Containers</span>
+              </li>
+              <li class="py-3 flex items-center justify-between">
+                <span class="text-[14px] text-ink-primary">AWS</span>
+                <span class="font-mono text-[12px] text-ink-muted">Cloud hosting</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Skills Section -->
-  <section id="skills" class="py-24 md:py-32 border-t border-white/[0.06]">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="reveal text-center max-w-2xl mx-auto mb-16">
-        <div class="flex items-center justify-center gap-3 mb-4">
-          <div class="w-8 h-px bg-orange-500"></div>
-          <span class="text-[10px] font-semibold uppercase tracking-widest text-orange-500">Skills & Tools</span>
-          <div class="w-8 h-px bg-orange-500"></div>
-        </div>
-        <h2 class="text-3xl md:text-5xl font-semibold tracking-tight gradient-text mb-4">My Tech Stack</h2>
-        <p class="text-base font-light text-slate-400 leading-relaxed">Technologies I use daily to bring ideas to life.</p>
-      </div>
+    <!-- Contact Section -->
+    <section id="contact" class="relative overflow-hidden py-20 md:py-28 border-t hairline">
+      <div class="contact-ambient" aria-hidden="true"></div>
+      <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <!-- Skill cards -->
-        <div class="reveal group p-6 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:border-white/[0.12] hover:bg-white/[0.04] transition-all duration-300 text-center">
-          <span class="iconify text-slate-400 group-hover:text-orange-400 transition-colors duration-300 mx-auto mb-3" data-icon="logos:react" data-width="36"></span>
-          <div class="text-sm font-medium mb-1">React</div>
-          <div class="text-[10px] text-slate-500">Frontend Library</div>
-        </div>
-        <div class="reveal delay-100 group p-6 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:border-white/[0.12] hover:bg-white/[0.04] transition-all duration-300 text-center">
-          <span class="iconify text-slate-400 group-hover:text-orange-400 transition-colors duration-300 mx-auto mb-3" data-icon="logos:nextjs-icon" data-width="36"></span>
-          <div class="text-sm font-medium mb-1">Next.js</div>
-          <div class="text-[10px] text-slate-500">Full-Stack Framework</div>
-        </div>
-        <div class="reveal delay-200 group p-6 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:border-white/[0.12] hover:bg-white/[0.04] transition-all duration-300 text-center">
-          <span class="iconify text-slate-400 group-hover:text-orange-400 transition-colors duration-300 mx-auto mb-3" data-icon="logos:typescript-icon" data-width="36"></span>
-          <div class="text-sm font-medium mb-1">TypeScript</div>
-          <div class="text-[10px] text-slate-500">Language</div>
-        </div>
-        <div class="reveal delay-300 group p-6 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:border-white/[0.12] hover:bg-white/[0.04] transition-all duration-300 text-center">
-          <span class="iconify text-slate-400 group-hover:text-orange-400 transition-colors duration-300 mx-auto mb-3" data-icon="logos:nodejs-icon" data-width="36"></span>
-          <div class="text-sm font-medium mb-1">Node.js</div>
-          <div class="text-[10px] text-slate-500">Runtime</div>
-        </div>
-        <div class="reveal group p-6 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:border-white/[0.12] hover:bg-white/[0.04] transition-all duration-300 text-center">
-          <span class="iconify text-slate-400 group-hover:text-orange-400 transition-colors duration-300 mx-auto mb-3" data-icon="logos:python" data-width="36"></span>
-          <div class="text-sm font-medium mb-1">Python</div>
-          <div class="text-[10px] text-slate-500">Language</div>
-        </div>
-        <div class="reveal delay-100 group p-6 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:border-white/[0.12] hover:bg-white/[0.04] transition-all duration-300 text-center">
-          <span class="iconify text-slate-400 group-hover:text-orange-400 transition-colors duration-300 mx-auto mb-3" data-icon="logos:tailwindcss-icon" data-width="36"></span>
-          <div class="text-sm font-medium mb-1">Tailwind CSS</div>
-          <div class="text-[10px] text-slate-500">CSS Framework</div>
-        </div>
-        <div class="reveal delay-200 group p-6 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:border-white/[0.12] hover:bg-white/[0.04] transition-all duration-300 text-center">
-          <span class="iconify text-slate-400 group-hover:text-orange-400 transition-colors duration-300 mx-auto mb-3" data-icon="logos:postgresql" data-width="36"></span>
-          <div class="text-sm font-medium mb-1">PostgreSQL</div>
-          <div class="text-[10px] text-slate-500">Database</div>
-        </div>
-        <div class="reveal delay-300 group p-6 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:border-white/[0.12] hover:bg-white/[0.04] transition-all duration-300 text-center">
-          <span class="iconify text-slate-400 group-hover:text-orange-400 transition-colors duration-300 mx-auto mb-3" data-icon="logos:docker-icon" data-width="36"></span>
-          <div class="text-sm font-medium mb-1">Docker</div>
-          <div class="text-[10px] text-slate-500">DevOps</div>
-        </div>
-      </div>
-    </div>
-  </section>
+          <!-- Left: Heading & Socials -->
+          <div class="lg:col-span-5 reveal">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="font-mono text-[12px] text-accent tabular-nums">04</span>
+              <span class="w-6 h-px bg-accent/60" aria-hidden="true"></span>
+              <span class="font-mono text-[12px] text-ink-secondary">Contact</span>
+            </div>
+            <h2 class="text-[28px] md:text-[36px] font-medium leading-[1.15] tracking-[-0.02em] text-ink-primary mb-4">
+              Start a project conversation
+            </h2>
+            <p class="text-[15px] leading-[24px] text-ink-secondary mb-8 max-w-md">
+              Share your scope, timeline, or question below. Submitting opens a prefilled WhatsApp message directly with Wahid.
+            </p>
 
-  <!-- Contact Section -->
-  <section id="contact" class="py-24 md:py-32 border-t border-white/[0.06] relative overflow-hidden">
-    <!-- Background glow -->
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-orange-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+            <div class="space-y-3 mb-8 text-[14px]">
+              <div class="flex items-center gap-3 text-ink-secondary">
+                <span class="w-2 h-2 rounded-full bg-semantic-positive" aria-hidden="true"></span>
+                <span>Currently taking new freelance and product builds</span>
+              </div>
+              <div class="flex items-center gap-3 text-ink-muted font-mono text-[13px]">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>Typical response within 24 hours</span>
+              </div>
+            </div>
 
-    <div class="relative max-w-3xl mx-auto px-6 text-center">
-      <div class="reveal flex items-center justify-center gap-3 mb-4">
-        <div class="w-8 h-px bg-orange-500"></div>
-        <span class="text-[10px] font-semibold uppercase tracking-widest text-orange-500">Contact</span>
-        <div class="w-8 h-px bg-orange-500"></div>
-      </div>
-      <h2 class="reveal delay-100 text-3xl md:text-5xl font-semibold tracking-tight gradient-text mb-4">Let's work together</h2>
-      <p class="reveal delay-200 text-base font-light text-slate-400 leading-relaxed mb-10">Have a project in mind? I'd love to hear about it. Send me a message and let's create something amazing.</p>
-
-      <!-- Contact Form -->
-      <form id="contactForm" class="reveal delay-300 text-left space-y-5" onsubmit="handleSubmit(event)">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label class="text-xs font-medium text-slate-400 mb-2 block">Name</label>
-            <input type="text" required placeholder="John Doe" class="w-full bg-white/[0.04] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/20 transition-all duration-300" />
+            <!-- Quiet social links -->
+            <div class="flex items-center gap-2">
+              <a href="https://github.com/wahid1165" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-lg surface-card flex items-center justify-center text-ink-secondary hover:text-ink-primary hover:border-ink-muted/40 transition-colors duration-150">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
+              </a>
+              <a href="#contact" aria-label="LinkedIn" onclick="showToast('Add your LinkedIn URL in index.html when ready', 'info'); return false;" class="w-10 h-10 rounded-lg surface-card flex items-center justify-center text-ink-secondary hover:text-ink-primary hover:border-ink-muted/40 transition-colors duration-150">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect width="4" height="12" x="2" y="9"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+              <a href="https://wa.me/919431935586" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-lg surface-card flex items-center justify-center text-ink-secondary hover:text-ink-primary hover:border-ink-muted/40 transition-colors duration-150">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </a>
+            </div>
           </div>
-          <div>
-            <label class="text-xs font-medium text-slate-400 mb-2 block">Email</label>
-            <input type="email" required placeholder="john@example.com" class="w-full bg-white/[0.04] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/20 transition-all duration-300" />
-          </div>
-        </div>
-        <div>
-          <label class="text-xs font-medium text-slate-400 mb-2 block">Subject</label>
-          <input type="text" required placeholder="Project Inquiry" class="w-full bg-white/[0.04] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/20 transition-all duration-300" />
-        </div>
-        <div>
-          <label class="text-xs font-medium text-slate-400 mb-2 block">Message</label>
-          <textarea required rows="5" placeholder="Tell me about your project..." class="w-full bg-white/[0.04] border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/20 transition-all duration-300 resize-none"></textarea>
-        </div>
-        <div class="text-center">
-          <button type="submit" class="bg-white text-black text-sm font-semibold px-8 py-3.5 rounded-full hover:bg-slate-200 transition-all duration-150 inline-flex items-center gap-2" style="box-shadow: 0 0 20px rgba(255,255,255,0.1);">
-            <span id="btnText">Send Message</span>
-            <span id="btnSpinner" class="hidden">
-              <span class="iconify animate-spin" data-icon="lucide:loader-2" data-width="16"></span>
-            </span>
-            <span class="iconify" data-icon="lucide:send" data-width="14" id="btnIcon"></span>
-          </button>
-        </div>
-      </form>
 
-      <!-- Social Links -->
-      <div class="reveal delay-400 flex items-center justify-center gap-4 mt-12">
-        <a href="#" class="w-10 h-10 rounded-full border border-white/[0.1] bg-white/[0.02] flex items-center justify-center text-slate-400 hover:text-white hover:border-white/[0.2] transition-all duration-300">
-          <span class="iconify" data-icon="lucide:github" data-width="16"></span>
-        </a>
-        <a href="#" class="w-10 h-10 rounded-full border border-white/[0.1] bg-white/[0.02] flex items-center justify-center text-slate-400 hover:text-white hover:border-white/[0.2] transition-all duration-300">
-          <span class="iconify" data-icon="lucide:linkedin" data-width="16"></span>
-        </a>
-        <a href="#" class="w-10 h-10 rounded-full border border-white/[0.1] bg-white/[0.02] flex items-center justify-center text-slate-400 hover:text-white hover:border-white/[0.2] transition-all duration-300">
-          <span class="iconify" data-icon="lucide:twitter" data-width="16"></span>
-        </a>
-        <a href="#" class="w-10 h-10 rounded-full border border-white/[0.1] bg-white/[0.02] flex items-center justify-center text-slate-400 hover:text-white hover:border-white/[0.2] transition-all duration-300">
-          <span class="iconify" data-icon="lucide:dribbble" data-width="16"></span>
-        </a>
-        <a href="mailto:hello@example.com" class="w-10 h-10 rounded-full border border-white/[0.1] bg-white/[0.02] flex items-center justify-center text-slate-400 hover:text-white hover:border-white/[0.2] transition-all duration-300">
-          <span class="iconify" data-icon="lucide:mail" data-width="16"></span>
-        </a>
+          <!-- Right: Working Inquiry Form -->
+          <div class="lg:col-span-7 reveal">
+            <form id="contactForm" class="surface-card rounded-2xl p-6 md:p-8 space-y-5" onsubmit="handleSubmit(event)">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="field-name" class="block text-[13px] font-medium text-ink-secondary mb-2">Name</label>
+                  <input id="field-name" name="name" type="text" required placeholder="Your name" class="w-full h-11 rounded-lg bg-surface-raised border hairline px-3.5 text-[14px] text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-accent transition-colors duration-150" />
+                </div>
+                <div>
+                  <label for="field-email" class="block text-[13px] font-medium text-ink-secondary mb-2">Email</label>
+                  <input id="field-email" name="email" type="email" required placeholder="you@company.com" class="w-full h-11 rounded-lg bg-surface-raised border hairline px-3.5 text-[14px] text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-accent transition-colors duration-150" />
+                </div>
+              </div>
+
+              <div>
+                <label for="field-subject" class="block text-[13px] font-medium text-ink-secondary mb-2">Subject</label>
+                <input id="field-subject" name="subject" type="text" required placeholder="Web app build or design system" class="w-full h-11 rounded-lg bg-surface-raised border hairline px-3.5 text-[14px] text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-accent transition-colors duration-150" />
+              </div>
+
+              <div>
+                <label for="field-message" class="block text-[13px] font-medium text-ink-secondary mb-2">Message</label>
+                <textarea id="field-message" name="message" required rows="4" placeholder="Project goals, timeline, and links if any" class="w-full rounded-lg bg-surface-raised border hairline p-3.5 text-[14px] text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-accent transition-colors duration-150 resize-none"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <span class="text-[12px] text-ink-muted">Opens WhatsApp with your details</span>
+                <button type="submit" class="btn-primary h-11 px-6 rounded-lg text-[14px] font-medium inline-flex items-center gap-2">
+                  <span id="btnText">Send message</span>
+                  <svg id="btnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- Footer -->
-  <footer class="border-t border-white/[0.06] py-8">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5">
-        <div class="w-5 h-5 rounded-md bg-gradient-to-tr from-orange-500 to-amber-400 flex items-center justify-center">
-          <span class="text-[10px] font-bold text-black">P</span>
-        </div>
-        <span class="text-xs text-slate-500">© 2025 Portfolio. All rights reserved.</span>
+  <footer class="border-t hairline py-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-ink-muted">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-ink-secondary">Wahid</span>
+        <span aria-hidden="true">·</span>
+        <span class="tabular-nums">&copy; 2026</span>
       </div>
-      <div class="flex items-center gap-1 text-xs text-slate-600">
-        <span>Built with</span>
-        <span class="iconify text-orange-500 mx-0.5" data-icon="lucide:heart" data-width="12"></span>
-        <span>and lots of coffee</span>
+      <div class="flex items-center gap-6">
+        <a href="#projects" class="hover:text-ink-primary transition-colors duration-150">Projects</a>
+        <a href="#about" class="hover:text-ink-primary transition-colors duration-150">About</a>
+        <a href="#contact" class="hover:text-ink-primary transition-colors duration-150">Contact</a>
       </div>
     </div>
   </footer>
 
   <!-- Project Modal -->
-  <div id="projectModal" class="modal-backdrop fixed inset-0 z-[90] bg-black/80 nav-blur flex items-center justify-center p-4" onclick="closeModalOutside(event)">
-    <div class="modal-content bg-[#0A0A0A] border border-white/[0.1] rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto" style="scrollbar-width:thin;">
-      <div class="relative">
-        <img id="modalImage" src="" alt="" class="w-full aspect-video object-cover rounded-t-2xl" />
-        <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/60 nav-blur border border-white/[0.1] flex items-center justify-center text-white hover:bg-white/20 transition-colors">
-          <span class="iconify" data-icon="lucide:x" data-width="14"></span>
+  <div id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="modal-backdrop fixed inset-0 z-[90] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOutside(event)">
+    <div class="modal-panel surface-card rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto">
+      <div class="relative p-4 pb-0">
+        <div id="modalPreview" class="rounded-xl bg-surface-deep border hairline overflow-hidden"></div>
+        <button type="button" onclick="closeModal()" aria-label="Close modal" class="absolute top-6 right-6 w-8 h-8 rounded-lg bg-surface-base/90 border hairline flex items-center justify-center text-ink-secondary hover:text-ink-primary transition-colors duration-150">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
       </div>
-      <div class="p-8">
-        <div id="modalCategory" class="text-[10px] font-semibold uppercase tracking-widest text-orange-500 mb-2"></div>
-        <h3 id="modalTitle" class="text-2xl font-semibold tracking-tight mb-3"></h3>
-        <p id="modalDescription" class="text-sm font-light text-slate-400 leading-relaxed mb-6"></p>
+      <div class="p-6 md:p-8">
+        <div class="flex items-center gap-2 mb-2 font-mono text-[12px]">
+          <span id="modalIndex" class="text-accent tabular-nums"></span>
+          <span class="text-ink-muted">/</span>
+          <span id="modalCategory" class="text-ink-secondary"></span>
+        </div>
+        <h3 id="modalTitle" class="text-[24px] font-medium tracking-[-0.02em] text-ink-primary mb-3"></h3>
+        <p id="modalDescription" class="text-[14px] leading-[22px] text-ink-secondary mb-6"></p>
 
         <div id="modalTags" class="flex flex-wrap gap-2 mb-6"></div>
 
-        <div class="flex items-center gap-3">
-          <a id="modalLiveLink" href="#" target="_blank" class="bg-white text-black text-xs font-semibold px-5 py-2.5 rounded-full hover:bg-slate-200 transition-all duration-150 inline-flex items-center gap-2" style="box-shadow: 0 0 20px rgba(255,255,255,0.1);">
-            <span class="iconify" data-icon="lucide:external-link" data-width="12"></span>
-            Live Demo
+        <div class="flex flex-wrap items-center gap-3 pt-4 border-t hairline">
+          <a id="modalLiveLink" href="#contact" onclick="closeModal()" class="btn-primary h-10 px-4 rounded-lg text-[13px] font-medium inline-flex items-center gap-2">
+            <span>Request live walkthrough</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
           </a>
-          <a id="modalGithubLink" href="#" target="_blank" class="text-xs font-medium text-slate-400 hover:text-white px-5 py-2.5 rounded-full border border-white/[0.1] hover:border-white/[0.2] transition-all duration-300 inline-flex items-center gap-2">
-            <span class="iconify" data-icon="lucide:github" data-width="12"></span>
-            Source Code
+          <a id="modalGithubLink" href="https://github.com/wahid1165" target="_blank" rel="noopener noreferrer" class="btn-secondary h-10 px-4 rounded-lg text-[13px] font-medium inline-flex items-center gap-2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+              <path d="M9 18c-4.51 2-5-2-7-2"></path>
+            </svg>
+            <span>GitHub profile</span>
           </a>
         </div>
       </div>
@@ -739,72 +976,393 @@
   </div>
 
   <script>
+    // ==================== CODED PRODUCT PREVIEWS ====================
+    function renderProjectPreview(index, compact = false) {
+      const pad = compact ? 'p-4' : 'p-5';
+      switch (index) {
+        case 0: // SaaS Analytics Dashboard
+          return `
+            <div class="${pad} h-full flex flex-col justify-between gap-4 select-none">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <div class="text-[12px] text-ink-muted">Net MRR</div>
+                  <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 mt-1">
+                    <span class="text-[24px] font-medium tracking-[-0.02em] text-ink-primary tabular-nums">$48,210</span>
+                    <span class="font-mono text-[12px] text-semantic-positive tabular-nums whitespace-nowrap">+12.4% vs last mo</span>
+                  </div>
+                </div>
+                <div class="hidden sm:flex items-center gap-4 text-[12px] font-mono pt-0.5">
+                  <span class="flex items-center gap-1.5 text-ink-primary whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-accent"></span>Current</span>
+                  <span class="flex items-center gap-1.5 text-ink-muted whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-ink-muted/50"></span>Prior</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 420 130" class="w-full h-32 overflow-visible" aria-label="SaaS revenue trend chart">
+                <g stroke="rgba(239,233,222,0.06)" stroke-width="1">
+                  <line x1="0" y1="20" x2="420" y2="20" />
+                  <line x1="0" y1="60" x2="420" y2="60" />
+                  <line x1="0" y1="100" x2="420" y2="100" />
+                </g>
+                <path d="M0 98 C55 94, 90 88, 140 82 C195 75, 240 80, 295 66 C345 55, 385 58, 420 50" fill="none" stroke="rgba(170,163,152,0.35)" stroke-width="1.5" stroke-dasharray="3 3" />
+                <path d="M0 92 C50 86, 95 72, 145 68 C200 63, 245 48, 300 42 C350 36, 385 22, 420 14 L420 112 L0 112 Z" fill="rgba(232,123,53,0.10)" />
+                <path d="M0 92 C50 86, 95 72, 145 68 C200 63, 245 48, 300 42 C350 36, 385 22, 420 14" fill="none" stroke="#e87b35" stroke-width="2" stroke-linecap="round" />
+                <circle cx="420" cy="14" r="3.5" fill="#e87b35" />
+                <g fill="#8f897e" font-family="IBM Plex Mono, monospace" font-size="10">
+                  <text x="0" y="124">May</text>
+                  <text x="100" y="124">Jun</text>
+                  <text x="200" y="124">Jul</text>
+                  <text x="300" y="124">Aug</text>
+                  <text x="398" y="124">Sep</text>
+                </g>
+              </svg>
+              <div class="grid grid-cols-3 gap-3 pt-3 border-t hairline font-mono text-[12px]">
+                <div>
+                  <div class="text-ink-muted">Retention</div>
+                  <div class="text-ink-primary mt-0.5 tabular-nums">94.2%</div>
+                </div>
+                <div>
+                  <div class="text-ink-muted">Events / day</div>
+                  <div class="text-ink-primary mt-0.5 tabular-nums">104,800</div>
+                </div>
+                <div>
+                  <div class="text-ink-muted">P95 query</div>
+                  <div class="text-ink-primary mt-0.5 tabular-nums">38ms</div>
+                </div>
+              </div>
+            </div>
+          `;
+        case 1: // Fitness Tracking App
+          return `
+            <div class="${pad} h-full flex flex-col justify-between gap-4 select-none">
+              <div class="flex items-center justify-between pb-3 border-b hairline">
+                <div>
+                  <div class="font-mono text-[11px] text-ink-muted">Today · Session 04</div>
+                  <div class="text-[15px] font-medium text-ink-primary mt-0.5">Upper body strength</div>
+                </div>
+                <span class="font-mono text-[12px] text-accent tabular-nums">48 min</span>
+              </div>
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-[12px] mb-1.5">
+                    <span class="text-ink-secondary">Protein target</span>
+                    <span class="font-mono text-ink-primary tabular-nums">142 / 160 g</span>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-surface-raised overflow-hidden">
+                    <div class="h-full w-[88%] rounded-full bg-accent"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[12px] mb-1.5">
+                    <span class="text-ink-secondary">Training volume</span>
+                    <span class="font-mono text-ink-primary tabular-nums">8,420 kg</span>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-surface-raised overflow-hidden">
+                    <div class="h-full w-[74%] rounded-full bg-ink-primary/70"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="grid grid-cols-7 gap-1.5 pt-2">
+                ${['M','T','W','T','F','S','S'].map((d, i) => `
+                  <div class="rounded-md py-1.5 text-center font-mono text-[11px] ${i < 5 ? 'bg-surface-raised text-ink-primary border hairline' : 'text-ink-muted border border-transparent'}">
+                    ${d}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        case 2: // FinTech Brand Identity
+          return `
+            <div class="${pad} h-full flex flex-col justify-between gap-4 select-none">
+              <div class="flex items-start justify-between">
+                <div>
+                  <div class="font-mono text-[11px] text-ink-muted">Type specimen</div>
+                  <div class="text-[36px] font-medium leading-none tracking-[-0.03em] text-ink-primary mt-1">Aa Bb</div>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5 w-12 h-12 p-1.5 rounded-lg bg-surface-raised border hairline">
+                  <div class="rounded-sm bg-ink-primary"></div>
+                  <div class="rounded-sm bg-accent"></div>
+                  <div class="rounded-sm bg-ink-muted/40"></div>
+                  <div class="rounded-sm border hairline"></div>
+                </div>
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                <div class="rounded-lg p-2 bg-[#151412] border hairline">
+                  <div class="h-6 rounded bg-[#efe9de] mb-1.5"></div>
+                  <div class="font-mono text-[10px] text-ink-muted">#EFE9DE</div>
+                </div>
+                <div class="rounded-lg p-2 bg-[#151412] border hairline">
+                  <div class="h-6 rounded bg-[#e87b35] mb-1.5"></div>
+                  <div class="font-mono text-[10px] text-ink-muted">#E87B35</div>
+                </div>
+                <div class="rounded-lg p-2 bg-[#151412] border hairline">
+                  <div class="h-6 rounded bg-[#25221e] mb-1.5"></div>
+                  <div class="font-mono text-[10px] text-ink-muted">#25221E</div>
+                </div>
+                <div class="rounded-lg p-2 bg-[#151412] border hairline">
+                  <div class="h-6 rounded bg-[#4cc38a] mb-1.5"></div>
+                  <div class="font-mono text-[10px] text-ink-muted">#4CC38A</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t hairline font-mono text-[11px] text-ink-muted">
+                <span>200+ vector icons</span>
+                <span>WCAG AA verified</span>
+              </div>
+            </div>
+          `;
+        case 3: // Payment Gateway API
+          return `
+            <div class="${pad} h-full flex flex-col justify-between gap-3 font-mono text-[12px] select-none">
+              <div class="flex items-center justify-between pb-2.5 border-b hairline">
+                <div class="flex items-center gap-2">
+                  <span class="px-1.5 py-0.5 rounded bg-accent/15 text-accent">POST</span>
+                  <span class="text-ink-primary">/v1/charges</span>
+                </div>
+                <span class="text-semantic-positive tabular-nums">200 OK · 42ms</span>
+              </div>
+              <pre class="text-[11px] leading-[18px] text-ink-secondary overflow-x-auto">{
+  "id": "ch_9f42a81c",
+  "amount": 18400,
+  "currency": "usd",
+  "idempotency_key": "ord_0142_retry_0",
+  "webhook": "verified_hmac_sha256"
+}</pre>
+              <div class="flex items-center justify-between pt-2.5 border-t hairline text-[11px] text-ink-muted">
+                <span>Stripe + Redis rate limiter</span>
+                <span class="tabular-nums">95% test coverage</span>
+              </div>
+            </div>
+          `;
+        case 4: // E-Commerce Platform
+          return `
+            <div class="${pad} h-full flex flex-col justify-between gap-3 select-none">
+              <div class="flex items-center justify-between pb-2.5 border-b hairline">
+                <span class="text-[13px] font-medium text-ink-primary">Order summary</span>
+                <span class="font-mono text-[11px] text-ink-muted tabular-nums">#ORD-0142</span>
+              </div>
+              <div class="space-y-2.5 text-[13px]">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="text-ink-primary">Desk task lamp · Matte</div>
+                    <div class="font-mono text-[11px] text-ink-muted">In stock · Qty 1</div>
+                  </div>
+                  <span class="font-mono text-ink-primary tabular-nums">$148.00</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="text-ink-primary">Braided USB-C cable</div>
+                    <div class="font-mono text-[11px] text-ink-muted">In stock · Qty 2</div>
+                  </div>
+                  <span class="font-mono text-ink-primary tabular-nums">$36.00</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t hairline">
+                <span class="text-[12px] text-ink-muted">Stripe checkout · Paid</span>
+                <span class="font-mono text-[14px] font-medium text-accent tabular-nums">$184.00</span>
+              </div>
+            </div>
+          `;
+        case 5: // AI Chatbot Platform
+          return `
+            <div class="${pad} h-full flex flex-col justify-between gap-3 select-none">
+              <div class="flex items-center justify-between pb-2.5 border-b hairline font-mono text-[11px]">
+                <span class="text-ink-secondary">Channels: Web · WhatsApp · Slack</span>
+                <span class="text-semantic-positive tabular-nums">310ms avg</span>
+              </div>
+              <div class="space-y-2.5 text-[12px]">
+                <div class="rounded-lg bg-surface-raised border hairline px-3 py-2 text-ink-secondary max-w-[85%]">
+                  Where is invoice #0142 for Acme Studio?
+                </div>
+                <div class="rounded-lg bg-surface-card border hairline px-3 py-2 text-ink-primary ml-auto max-w-[90%]">
+                  Paid on Sept 14 via Stripe ($2,400). Receipt sent to billing@acme.co.
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-2.5 border-t hairline font-mono text-[11px] text-ink-muted">
+                <span>FastAPI + WebSocket stream</span>
+                <span>A/B routing active</span>
+              </div>
+            </div>
+          `;
+        default:
+          return '';
+      }
+    }
+
     // ==================== PROJECT DATA ====================
     const projects = [
       {
+        index: "01",
         title: "SaaS Analytics Dashboard",
-        category: "Web App",
-        image: "https://picsum.photos/seed/dashboard-saas/800/450.jpg",
-        description: "A comprehensive real-time analytics platform built for SaaS companies. Features interactive D3.js charts, user segmentation with cohort analysis, automated PDF/CSV reporting, and a customizable widget-based dashboard. Handles 100K+ events per day with efficient data aggregation pipelines.",
-        tags: ["Next.js", "TypeScript", "D3.js", "PostgreSQL", "Redis", "Vercel"],
-        liveUrl: "#",
-        githubUrl: "#"
+        category: "Web app",
+        filter: "web",
+        summary: "Real-time analytics platform with D3.js charts, cohort segmentation, and automated reporting for SaaS teams",
+        description: "A real-time analytics platform built for SaaS companies. Features interactive D3.js charts, user segmentation with cohort analysis, automated PDF and CSV reporting, and a configurable widget grid handling over 100K events per day.",
+        tags: ["Next.js", "TypeScript", "D3.js", "PostgreSQL", "Redis"]
       },
       {
+        index: "02",
         title: "Fitness Tracking App",
         category: "Mobile",
-        image: "https://picsum.photos/seed/fitness-app-ui/800/450.jpg",
-        description: "Cross-platform mobile application for comprehensive fitness tracking. Includes workout logging with exercise library, meal planning with macro tracking, body measurement tracking with progress photos, and AI-powered workout recommendations based on user history and goals.",
-        tags: ["React Native", "Expo", "Firebase", "TensorFlow Lite", "Redux"],
-        liveUrl: "#",
-        githubUrl: "#"
+        filter: "mobile",
+        summary: "Cross-platform mobile app for workout logging, macro planning, and progress tracking",
+        description: "Cross-platform mobile application for daily fitness tracking. Includes workout logging with an exercise library, meal planning with macro targets, body measurement history, and on-device training recommendations.",
+        tags: ["React Native", "Expo", "Firebase", "TensorFlow Lite"]
       },
       {
+        index: "03",
         title: "FinTech Brand Identity",
         category: "Design",
-        image: "https://picsum.photos/seed/brand-design-modern/800/450.jpg",
-        description: "Complete brand identity system designed for a Series A fintech startup. Delivered logo system with variations, comprehensive typography guidelines, color system with accessibility compliance, icon library (200+ icons), component library in Figma, and a 60-page brand guidelines document.",
-        tags: ["Figma", "Illustrator", "Design System", "Branding", "Typography"],
-        liveUrl: "#",
-        githubUrl: "#"
+        filter: "design",
+        summary: "Brand identity and Figma component system for a financial technology startup",
+        description: "Complete brand identity system designed for a Series A fintech team. Delivered logomark variations, accessible color tokens, typographic hierarchy, a 200+ icon set, and a reusable component library in Figma.",
+        tags: ["Figma", "Illustrator", "Design system", "Typography"]
       },
       {
+        index: "04",
         title: "Payment Gateway API",
         category: "API / Backend",
-        image: "https://picsum.photos/seed/api-code-server/800/450.jpg",
-        description: "Production-grade RESTful payment processing API with Stripe integration. Features idempotency keys for safe retries, webhook event handling with signature verification, rate limiting, comprehensive Swagger documentation, automated test suite with 95%+ coverage, and PCI DSS compliant architecture.",
-        tags: ["Node.js", "Express", "Stripe", "Redis", "PostgreSQL", "Jest"],
-        liveUrl: "#",
-        githubUrl: "#"
+        filter: "api",
+        summary: "RESTful payment processing service with idempotency keys, signed webhooks, and rate limiting",
+        description: "Production-grade RESTful payment processing API built around Stripe. Implements idempotency keys for safe retries, HMAC-verified webhook consumers, Redis rate limiting, OpenAPI docs, and 95% automated test coverage.",
+        tags: ["Node.js", "Express", "Stripe", "Redis", "PostgreSQL"]
       },
       {
+        index: "05",
         title: "E-Commerce Platform",
-        category: "Web App",
-        image: "https://picsum.photos/seed/ecommerce-store-dark/800/450.jpg",
-        description: "Full-featured online shopping platform with product catalog, search & filtering, shopping cart with persistent state, multi-step checkout flow, Stripe payment integration, order management, inventory tracking, and a merchant admin dashboard with sales analytics.",
-        tags: ["React", "Node.js", "MongoDB", "Stripe", "Tailwind CSS", "Docker"],
-        liveUrl: "#",
-        githubUrl: "#"
+        category: "Web app",
+        filter: "web",
+        summary: "Online storefront with search, cart persistence, Stripe checkout, and merchant inventory tools",
+        description: "Full-featured online store with catalog filtering, persistent cart state, multi-step Stripe checkout, order fulfillment tracking, and a merchant admin dashboard for inventory and revenue.",
+        tags: ["React", "Node.js", "MongoDB", "Stripe", "Docker"]
       },
       {
+        index: "06",
         title: "AI Chatbot Platform",
-        category: "Web App",
-        image: "https://picsum.photos/seed/ai-chatbot-interface/800/450.jpg",
-        description: "Conversational AI platform enabling businesses to create, train, and deploy custom chatbots. Features include fine-tuning on custom datasets, multi-channel deployment (web, WhatsApp, Slack), real-time conversation analytics, A/B testing for bot responses, and a visual flow builder.",
-        tags: ["Python", "FastAPI", "OpenAI", "React", "WebSocket", "Docker"],
-        liveUrl: "#",
-        githubUrl: "#"
+        category: "Web app",
+        filter: "web",
+        summary: "Multi-channel conversational support system with custom dataset tuning and response analytics",
+        description: "Conversational AI platform enabling teams to train and deploy support assistants across web, WhatsApp, and Slack. Includes dataset ingestion, WebSocket streaming, A/B prompt testing, and conversation metrics.",
+        tags: ["Python", "FastAPI", "OpenAI", "React", "WebSocket"]
       }
     ];
+
+    // ==================== RENDER WORKBENCH (HERO) ====================
+    const workbenchStage = document.getElementById('workbenchStage');
+    const workbenchMeta = document.getElementById('workbenchMeta');
+    const workbenchInspectBtn = document.getElementById('workbenchInspectBtn');
+    const workbenchTabs = document.querySelectorAll('.workbench-tab');
+
+    function setWorkbench(projectIndex) {
+      const p = projects[projectIndex];
+      workbenchStage.innerHTML = `<div class="workbench-fade h-full flex flex-col justify-between">${renderProjectPreview(projectIndex, false)}</div>`;
+      workbenchMeta.textContent = p.tags.slice(0, 4).join(' · ');
+      workbenchInspectBtn.setAttribute('onclick', `openModal(${projectIndex})`);
+      workbenchTabs.forEach(tab => {
+        const active = Number(tab.dataset.workbench) === projectIndex;
+        tab.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    workbenchTabs.forEach(tab => {
+      tab.addEventListener('click', () => setWorkbench(Number(tab.dataset.workbench)));
+    });
+    setWorkbench(0);
+
+    // ==================== RENDER PROJECTS GRID ====================
+    const projectsGrid = document.getElementById('projectsGrid');
+
+    function renderGrid() {
+      projectsGrid.innerHTML = projects.map((p, i) => {
+        const isLead = i === 0;
+        const cardSpan = isLead ? 'md:col-span-2' : '';
+        const layoutClass = isLead
+          ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch'
+          : 'flex flex-col justify-between h-full';
+        const previewWrap = isLead ? 'lg:col-span-7' : '';
+        const bodyWrap = isLead ? 'lg:col-span-5 flex flex-col justify-between' : 'pt-5 flex-1 flex flex-col justify-between';
+        const delayMs = Math.min(i, 5) * 60;
+
+        return `
+          <article
+            tabindex="0"
+            role="button"
+            aria-label="Inspect ${p.title}"
+            data-category="${p.filter}"
+            data-lead="${isLead}"
+            style="transition-delay: ${delayMs}ms"
+            onclick="openModal(${i})"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal(${i});}"
+            class="reveal project-card surface-card rounded-2xl p-5 md:p-6 cursor-pointer ${cardSpan}"
+          >
+            <div class="${layoutClass}">
+              <div class="${previewWrap} rounded-xl bg-surface-deep border hairline overflow-hidden">
+                ${renderProjectPreview(i, !isLead)}
+              </div>
+              <div class="${bodyWrap}">
+                <div>
+                  <div class="flex items-center justify-between gap-4 mb-2.5">
+                    <div class="flex items-center gap-2 font-mono text-[12px]">
+                      <span class="text-accent tabular-nums">${p.index}</span>
+                      <span class="text-ink-muted">/</span>
+                      <span class="text-ink-muted">${p.category}</span>
+                    </div>
+                    <svg class="card-arrow text-ink-muted shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7"></path>
+                      <path d="M7 7h10v10"></path>
+                    </svg>
+                  </div>
+                  <h3 class="text-[20px] font-medium tracking-[-0.015em] text-ink-primary mb-2">${p.title}</h3>
+                  <p class="text-[14px] leading-[21px] text-ink-secondary mb-4">${p.summary}</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-3 border-t hairline">
+                  ${p.tags.map(tag => `
+                    <span class="font-mono text-[12px] text-ink-muted px-2.5 py-0.5 rounded-md bg-surface-raised border hairline">${tag}</span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+    renderGrid();
+
+    // ==================== PROJECT FILTER ====================
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('active');
+          b.classList.add('text-ink-secondary');
+        });
+        btn.classList.add('active');
+        btn.classList.remove('text-ink-secondary');
+
+        const filter = btn.dataset.filter;
+        const cards = projectsGrid.querySelectorAll('.project-card');
+        cards.forEach(card => {
+          const matches = filter === 'all' || card.dataset.category === filter;
+          card.style.display = matches ? '' : 'none';
+          if (matches) {
+            card.style.transitionDelay = '0ms';
+            card.classList.add('active');
+          }
+          if (card.dataset.lead === 'true') {
+            card.classList.toggle('md:col-span-2', filter === 'all');
+          }
+        });
+      });
+    });
 
     // ==================== REVEAL ANIMATIONS ====================
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('active');
+          const target = entry.target;
+          target.classList.add('active');
+          revealObserver.unobserve(target);
+          setTimeout(() => { target.style.transitionDelay = '0ms'; }, 650);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
 
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
@@ -816,65 +1374,28 @@
     mobileMenuBtn.addEventListener('click', () => {
       menuOpen = !menuOpen;
       mobileMenu.classList.toggle('hidden', !menuOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(menuOpen));
     });
 
     function closeMobileMenu() {
       menuOpen = false;
       mobileMenu.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
     }
-
-    // ==================== PROJECT FILTER ====================
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('#projectsGrid .project-card');
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        // Update active state
-        filterBtns.forEach(b => {
-          b.classList.remove('active');
-          b.classList.add('text-slate-400');
-        });
-        btn.classList.add('active');
-        btn.classList.remove('text-slate-400');
-
-        const filter = btn.dataset.filter;
-
-        projectCards.forEach(card => {
-          const category = card.dataset.category;
-          if (filter === 'all' || category === filter) {
-            card.style.display = '';
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(20px)';
-            requestAnimationFrame(() => {
-              card.style.transition = 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
-              card.style.opacity = '1';
-              card.style.transform = 'translateY(0)';
-            });
-          } else {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(10px) scale(0.95)';
-            setTimeout(() => { card.style.display = 'none'; }, 300);
-          }
-        });
-      });
-    });
 
     // ==================== PROJECT MODAL ====================
     const modal = document.getElementById('projectModal');
 
     function openModal(index) {
       const p = projects[index];
-      document.getElementById('modalImage').src = p.image;
-      document.getElementById('modalImage').alt = p.title;
+      if (!p) return;
+      document.getElementById('modalPreview').innerHTML = renderProjectPreview(index, false);
+      document.getElementById('modalIndex').textContent = p.index;
       document.getElementById('modalCategory').textContent = p.category;
       document.getElementById('modalTitle').textContent = p.title;
       document.getElementById('modalDescription').textContent = p.description;
-      document.getElementById('modalLiveLink').href = p.liveUrl;
-      document.getElementById('modalGithubLink').href = p.githubUrl;
-
-      const tagsContainer = document.getElementById('modalTags');
-      tagsContainer.innerHTML = p.tags.map(tag =>
-        `<span class="text-[10px] font-medium uppercase tracking-wider text-slate-500 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.02]">${tag}</span>`
+      document.getElementById('modalTags').innerHTML = p.tags.map(tag =>
+        `<span class="font-mono text-[12px] text-ink-muted px-2.5 py-1 rounded-md bg-surface-raised border hairline">${tag}</span>`
       ).join('');
 
       modal.classList.add('open');
@@ -891,42 +1412,41 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape' && modal.classList.contains('open')) {
+        closeModal();
+      }
     });
 
     // ==================== CONTACT FORM ====================
     function handleSubmit(e) {
       e.preventDefault();
-      const btnText = document.getElementById('btnText');
-      const btnSpinner = document.getElementById('btnSpinner');
-      const btnIcon = document.getElementById('btnIcon');
-
-      btnText.textContent = 'Sending...';
-      btnSpinner.classList.remove('hidden');
-      btnIcon.classList.add('hidden');
-
       const formData = new FormData(e.target);
-const name = formData.get('name');
-const email = formData.get('email');
-const subject = formData.get('subject');
-const message = formData.get('message');
+      const name = (formData.get('name') || '').toString().trim();
+      const email = (formData.get('email') || '').toString().trim();
+      const subject = (formData.get('subject') || '').toString().trim();
+      const message = (formData.get('message') || '').toString().trim();
 
-const whatsappNumber = '919431935586'; // Add your number here
-const whatsappUrl = `https://wa.me/${whatsappNumber}?text=Name: ${name}%0AEmail: ${email}%0ASubject: ${subject}%0AMessage: ${message}`;
+      const text = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\nMessage: ${message}`
+      );
+      const whatsappNumber = '919431935586';
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${text}`;
 
-window.open(whatsappUrl, '_blank');
-e.target.reset();
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      e.target.reset();
+      showToast('WhatsApp message prepared', 'success');
+    }
+
     // ==================== TOAST NOTIFICATIONS ====================
     function showToast(message, type = 'success') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      const iconName = type === 'success' ? 'lucide:check-circle' : 'lucide:alert-circle';
-      const iconColor = type === 'success' ? 'text-emerald-500' : 'text-red-500';
+      const dotColor = type === 'success' ? 'bg-semantic-positive' : 'bg-accent';
 
-      toast.className = 'toast-in flex items-center gap-3 bg-[#0A0A0A] border border-white/[0.1] rounded-xl px-5 py-4 max-w-sm nav-blur';
+      toast.className = 'toast-in flex items-center gap-3 surface-card rounded-xl px-4 py-3 max-w-sm shadow-lg';
       toast.innerHTML = `
-        <span class="iconify ${iconColor} flex-shrink-0" data-icon="${iconName}" data-width="18"></span>
-        <span class="text-sm text-slate-300 font-light">${message}</span>
+        <span class="w-2 h-2 rounded-full ${dotColor} shrink-0" aria-hidden="true"></span>
+        <span class="text-[13px] text-ink-primary">${message}</span>
       `;
 
       container.appendChild(toast);
@@ -934,19 +1454,9 @@ e.target.reset();
       setTimeout(() => {
         toast.classList.remove('toast-in');
         toast.classList.add('toast-out');
-        setTimeout(() => toast.remove(), 300);
-      }, 4000);
+        setTimeout(() => toast.remove(), 200);
+      }, 3600);
     }
-
-    // ==================== NAV BACKGROUND ON SCROLL ====================
-    const nav = document.querySelector('nav');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
-        nav.style.borderBottomColor = 'rgba(255,255,255,0.08)';
-      } else {
-        nav.style.borderBottomColor = 'rgba(255,255,255,0.06)';
-      }
-    });
   </script>
 </body>
 </html>
